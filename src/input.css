@@ -1,0 +1,18 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base { html{scroll-behavior:smooth} body{@apply bg-mist font-sans text-ink antialiased} h1,h2,h3{text-wrap:balance} :focus-visible{@apply outline outline-[3px] outline-offset-2 outline-berry}
+ dialog::backdrop{background:rgb(38 33 92/.45)} }
+@layer components {
+ .wrap{@apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8}
+ .h1{@apply font-display text-[2rem] font-semibold leading-[1.12] sm:text-5xl sm:leading-[1.08]}
+ .h2{@apply font-display text-2xl font-semibold leading-tight sm:text-4xl}
+ .btn{@apply inline-flex min-h-12 items-center justify-center rounded-full bg-berry px-7 font-semibold text-white transition-colors hover:bg-ink disabled:opacity-40}
+ .btn-lime{@apply inline-flex min-h-12 items-center justify-center rounded-full bg-pista px-7 font-semibold text-ink transition-colors hover:bg-white}
+ .link{@apply font-semibold text-berry underline decoration-2 underline-offset-4 hover:text-ink}
+ .icon-btn{@apply relative grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-ink/10}
+ .add-btn{@apply grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-berry}
+ .chip{@apply min-h-11 shrink-0 whitespace-nowrap rounded-full bg-white px-5 font-medium transition-colors hover:bg-pista aria-pressed:bg-ink aria-pressed:text-white}
+ .field{@apply min-h-12 w-full rounded-xl border border-ink/40 bg-white px-4 py-3 text-ink placeholder:text-ink/60}
+ .sheet{@apply m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-white p-0 text-ink}
+ #toast{@apply pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 whitespace-nowrap rounded-full bg-ink px-6 py-3 text-white opacity-0 transition} #toast.is-on{@apply translate-y-0 opacity-100}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
